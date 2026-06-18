@@ -1,0 +1,26 @@
+{
+  "startWithWindows": true,
+  "hideWindowsTaskbar": false,
+  "theme": "system",
+  "accentColor": "#7AA2FF",
+  "dock": {
+    "position": "bottom",
+    "size": 56,
+    "magnification": true,
+    "autoHide": false
+  },
+  "topBar": {
+    "enabled": true
+  },
+  "widgets": {
+    "enabled": true,
+    "weather": false,
+    "calendar": true,
+    "recentFiles": true,
+    "systemStats": true
+  },
+  "shortcuts": {
+    "search": "Ctrl+Space",
+    "launcher": "Ctrl+Alt+Space"
+  }
+}
