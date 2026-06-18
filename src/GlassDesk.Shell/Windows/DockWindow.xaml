@@ -1,0 +1,62 @@
+<Window
+    x:Class="GlassDesk.Shell.Windows.DockWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <Grid Background="Transparent" PointerMoved="OnPointerMoved">
+        <Border
+            x:Name="DockPanel"
+            Style="{StaticResource DockBackgroundStyle}"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Bottom"
+            Margin="0,0,0,12">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+                <ItemsControl ItemsSource="{x:Bind ViewModel.PinnedApps, Mode=OneWay}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="4" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="models:AppEntry" xmlns:models="using:GlassDesk.Core.Models">
+                            <Button
+                                Style="{StaticResource GlassIconButtonStyle}"
+                                Width="48"
+                                Height="48"
+                                Click="OnAppClick"
+                                Tag="{x:Bind}"
+                                ToolTipService.ToolTip="{x:Bind Name}">
+                                <Grid>
+                                    <FontIcon Glyph="&#xE71D;" FontSize="20" />
+                                </Grid>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Rectangle Width="1" Height="32" Fill="#33FFFFFF" Margin="4,0" />
+                <ItemsControl ItemsSource="{x:Bind ViewModel.RunningApps, Mode=OneWay}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="4" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="models:AppEntry" xmlns:models="using:GlassDesk.Core.Models">
+                            <Button
+                                Style="{StaticResource GlassIconButtonStyle}"
+                                Width="48"
+                                Height="48"
+                                Click="OnAppClick"
+                                Tag="{x:Bind}"
+                                ToolTipService.ToolTip="{x:Bind Name}">
+                                <FontIcon Glyph="&#xE71D;" FontSize="18" />
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

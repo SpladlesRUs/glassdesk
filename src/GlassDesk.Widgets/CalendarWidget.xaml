@@ -1,0 +1,12 @@
+<UserControl
+    x:Class="GlassDesk.Widgets.CalendarWidget"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Style="{StaticResource GlassPanelStyle}">
+        <StackPanel Spacing="8">
+            <TextBlock x:Name="MonthText" FontWeight="SemiBold" />
+            <TextBlock x:Name="DayText" FontSize="32" FontWeight="Bold" />
+            <TextBlock x:Name="WeekdayText" Foreground="{StaticResource GlassTextSecondaryBrush}" />
+        </StackPanel>
+    </Border>
+</UserControl>

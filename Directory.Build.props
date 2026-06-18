@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <Authors>GlassDesk Contributors</Authors>
+    <Company>GlassDesk</Company>
+    <Product>GlassDesk</Product>
+    <Copyright>Copyright © GlassDesk Contributors</Copyright>
+  </PropertyGroup>
+</Project>

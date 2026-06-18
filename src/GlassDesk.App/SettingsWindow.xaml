@@ -1,0 +1,64 @@
+<Window
+    x:Class="GlassDesk.App.SettingsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <NavigationView PaneDisplayMode="Left" IsBackButtonVisible="Collapsed" IsSettingsVisible="False">
+            <NavigationView.MenuItems>
+                <NavigationViewItem Content="General" Tag="general" IsSelected="True" />
+                <NavigationViewItem Content="Dock" Tag="dock" />
+                <NavigationViewItem Content="Appearance" Tag="appearance" />
+                <NavigationViewItem Content="Widgets" Tag="widgets" />
+                <NavigationViewItem Content="Shortcuts" Tag="shortcuts" />
+            </NavigationView.MenuItems>
+
+            <ScrollViewer Padding="24">
+                <StackPanel Spacing="20" MaxWidth="640">
+                    <TextBlock Text="General" Style="{StaticResource TitleTextBlockStyle}" />
+                    <ToggleSwitch x:Name="StartWithWindowsToggle" Header="Start with Windows" />
+                    <ComboBox x:Name="TaskbarModeBox" Header="Windows taskbar" HorizontalAlignment="Stretch">
+                        <ComboBoxItem Content="Keep visible" />
+                        <ComboBoxItem Content="Use Windows auto-hide (manual)" />
+                        <ComboBoxItem Content="Hide while GlassDesk is running (experimental)" />
+                    </ComboBox>
+                    <ToggleSwitch x:Name="TopBarToggle" Header="Enable top bar" />
+
+                    <TextBlock Text="Dock" Style="{StaticResource TitleTextBlockStyle}" />
+                    <ComboBox x:Name="DockPositionBox" Header="Dock position" HorizontalAlignment="Stretch">
+                        <ComboBoxItem Content="Bottom" />
+                        <ComboBoxItem Content="Left" />
+                        <ComboBoxItem Content="Right" />
+                    </ComboBox>
+                    <Slider x:Name="DockSizeSlider" Header="Dock size" Minimum="40" Maximum="96" />
+                    <ToggleSwitch x:Name="MagnificationToggle" Header="Icon magnification" />
+                    <ToggleSwitch x:Name="AutoHideDockToggle" Header="Auto-hide dock" />
+
+                    <TextBlock Text="Appearance" Style="{StaticResource TitleTextBlockStyle}" />
+                    <ComboBox x:Name="ThemeBox" Header="Theme" HorizontalAlignment="Stretch">
+                        <ComboBoxItem Content="System" />
+                        <ComboBoxItem Content="Light" />
+                        <ComboBoxItem Content="Dark" />
+                    </ComboBox>
+                    <TextBox x:Name="AccentColorBox" Header="Accent color" PlaceholderText="#7AA2FF" />
+                    <Slider x:Name="BlurStrengthSlider" Header="Blur strength" Minimum="0" Maximum="100" />
+
+                    <TextBlock Text="Widgets" Style="{StaticResource TitleTextBlockStyle}" />
+                    <ToggleSwitch x:Name="WidgetsToggle" Header="Enable widgets" />
+                    <ToggleSwitch x:Name="ClockWidgetToggle" Header="Clock widget" />
+                    <ToggleSwitch x:Name="CalendarWidgetToggle" Header="Calendar widget" />
+                    <ToggleSwitch x:Name="RecentFilesWidgetToggle" Header="Recent files widget" />
+                    <ToggleSwitch x:Name="SystemStatsWidgetToggle" Header="System stats widget" />
+
+                    <TextBlock Text="Shortcuts" Style="{StaticResource TitleTextBlockStyle}" />
+                    <TextBlock x:Name="SearchShortcutText" />
+                    <TextBlock x:Name="LauncherShortcutText" />
+                    <TextBlock x:Name="WidgetsShortcutText" />
+                    <TextBlock x:Name="DockShortcutText" />
+                    <TextBlock x:Name="SettingsShortcutText" />
+
+                    <Button Content="Save settings" Click="OnSaveClicked" HorizontalAlignment="Left" />
+                </StackPanel>
+            </ScrollViewer>
+        </NavigationView>
+    </Grid>
+</Window>

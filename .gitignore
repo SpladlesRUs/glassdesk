@@ -1,0 +1,21 @@
+## Build outputs
+bin/
+obj/
+*.user
+*.suo
+
+## Visual Studio / Rider
+.vs/
+.idea/
+
+## Windows App SDK
+*.appx
+*.msix
+*.msixbundle
+
+## Local config
+**/config.json
+
+## OS
+.DS_Store
+Thumbs.db

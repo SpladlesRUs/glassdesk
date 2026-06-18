@@ -6,59 +6,73 @@ It includes a floating dock, top status bar, app launcher, widgets, quick settin
 
 GlassDesk is designed to be beautiful, lightweight, customizable, and safe to use.
 
+## Requirements
+
+- Windows 11 (22H2 or newer recommended)
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- [Windows App SDK / WinUI 3 workload](https://learn.microsoft.com/windows/apps/windows-app-sdk/set-up-your-development-environment)
+
+## Build
+
+```powershell
+git clone https://github.com/your-org/glassdesk.git
+cd glassdesk
+dotnet restore GlassDesk.sln
+dotnet build GlassDesk.sln -c Release
+```
+
+## Run
+
+```powershell
+dotnet run --project src/GlassDesk.App/GlassDesk.App.csproj
+```
+
+On first launch, GlassDesk creates `%LocalAppData%\GlassDesk\config.json` seeded from the defaults in `docs/config.example.json`.
+
+## MVP features (v0.1)
+
+- System tray icon with quick actions
+- Frosted glass dock with pinned and running apps
+- Top bar with date/time and system status placeholders
+- Launcher (`Ctrl+Alt+Space`) with app grid and categories
+- Spotlight-style search (`Ctrl+Space`)
+- Widgets panel (`Ctrl+Alt+W`): clock, calendar, recent files, system stats
+- Settings window (`Ctrl+Alt+S`)
+- JSON config persistence
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
+|----------|--------|
+| Ctrl+Space | Toggle search |
+| Ctrl+Alt+Space | Toggle launcher |
+| Ctrl+Alt+W | Toggle widgets |
+| Ctrl+Alt+D | Toggle dock |
+| Ctrl+Alt+S | Open settings |
+| Esc | Close active panel |
+
 ## Repository layout
 
 ```text
 GlassDesk/
   src/
-    GlassDesk.App/
-    GlassDesk.Core/
-    GlassDesk.Shell/
-    GlassDesk.Widgets/
-    GlassDesk.Plugins/
-    GlassDesk.Themes/
-  assets/
-  docs/
-  themes/
-  plugins/
+    GlassDesk.App/       Main app, tray, settings, hotkeys
+    GlassDesk.Core/      Config, app discovery, system services
+    GlassDesk.Shell/     Dock, top bar, launcher, search
+    GlassDesk.Widgets/   Built-in widgets
+    GlassDesk.Themes/    Theme resources
+    GlassDesk.Plugins/   Future plugin surface (stub)
   tests/
+  docs/
 ```
-
-## MVP (v0.1): Desktop Overlay
-
-Deliverables:
-
-* App runs on Windows
-* System tray icon
-* Dock appears at bottom
-* Dock launches pinned apps
-* Top bar displays date/time/system icons
-* Launcher opens with keyboard shortcut
-* Launcher lists installed apps
-* Settings page exists
-* Config persists between launches
-
-Non-goals for v0.1:
-
-* Full plugin system
-* Weather widget/API integration
-* Advanced animations
-* Window previews
-* File Explorer replacement
-* Taskbar replacement
-
-## Configuration
-
-See `/docs/config.example.json` for the baseline local JSON config structure used by GlassDesk.
 
 ## Development principles
 
-* Build safely on top of Windows
-* Do not break normal Windows behavior
-* Keep everything optional
-* Prefer supported APIs
-* Keep performance lightweight
-* Avoid invasive system modifications
+- Build safely on top of Windows
+- Do not break normal Windows behavior
+- Keep everything optional
+- Prefer supported APIs
+- Avoid invasive system modifications
 
 ## Licensing
 

@@ -1,13 +1,19 @@
 {
   "startWithWindows": true,
-  "hideWindowsTaskbar": false,
+  "hideWindowsTaskbar": "keepVisible",
   "theme": "system",
   "accentColor": "#7AA2FF",
+  "blurStrength": 80,
   "dock": {
     "position": "bottom",
     "size": 56,
     "magnification": true,
-    "autoHide": false
+    "autoHide": false,
+    "pinnedAppIds": [
+      "builtin:explorer",
+      "builtin:edge",
+      "builtin:notepad"
+    ]
   },
   "topBar": {
     "enabled": true
@@ -17,10 +23,15 @@
     "weather": false,
     "calendar": true,
     "recentFiles": true,
-    "systemStats": true
+    "systemStats": true,
+    "clock": true
   },
   "shortcuts": {
     "search": "Ctrl+Space",
-    "launcher": "Ctrl+Alt+Space"
-  }
+    "launcher": "Ctrl+Alt+Space",
+    "toggleWidgets": "Ctrl+Alt+W",
+    "toggleDock": "Ctrl+Alt+D",
+    "settings": "Ctrl+Alt+S"
+  },
+  "recentlyUsedAppIds": []
 }

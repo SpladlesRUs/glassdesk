@@ -1,0 +1,12 @@
+<UserControl
+    x:Class="GlassDesk.Widgets.SystemStatsWidget"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Style="{StaticResource GlassPanelStyle}">
+        <StackPanel Spacing="8">
+            <TextBlock Text="System" FontWeight="SemiBold" />
+            <TextBlock x:Name="CpuText" />
+            <TextBlock x:Name="MemoryText" />
+        </StackPanel>
+    </Border>
+</UserControl>
